@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EU ALPFA — 2026–27 Nominations</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f2550;
+    --navy-mid: #1a3a6b;
+    --navy-light: #2a5298;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --white: #ffffff;
+    --off-white: #f7f6f2;
+    --surface: #eef1f7;
+    --border: rgba(15,37,80,0.12);
+    --text-primary: #0f2550;
+    --text-secondary: #4a5d7a;
+    --text-muted: #8a99b0;
+    --green-bg: #e8f4ec;
+    --green-text: #1e5e31;
+    --radius: 10px;
+    --radius-lg: 16px;
+  }
+ 
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--off-white);
+    color: var(--text-primary);
+    min-height: 100vh;
+  }
+ 
+  /* Header */
+  .site-header {
+    background: var(--navy);
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .header-logo {
+    width: 32px;
+    height: 32px;
+    background: var(--gold);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 14px;
+    color: var(--navy);
+    font-weight: 400;
+  }
+  .header-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--white);
+    letter-spacing: 0.01em;
+  }
+  .header-sub {
+    font-size: 11px;
+    color: rgba(255,255,255,0.55);
+    margin-top: 1px;
+  }
+  .header-badge {
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+ 
+  /* Main layout */
+  .main {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 1.5rem 1rem 4rem;
+  }
+ 
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 1.5rem;
+    background: var(--surface);
+    padding: 4px;
+    border-radius: var(--radius);
+  }
+  .tab {
+    flex: 1;
+    padding: 8px 10px;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: center;
+  }
+  .tab.active {
+    background: var(--white);
+    color: var(--navy);
+    box-shadow: 0 1px 4px rgba(15,37,80,0.1);
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+ 
+  /* Step indicator */
+  .step-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 1.5rem;
+  }
+  .step-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+  .step-dot.active { background: var(--navy); border-color: var(--navy); color: var(--white); }
+  .step-dot.done { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+  .step-line { flex: 1; height: 1.5px; background: var(--border); }
+  .step-line.done { background: var(--gold); }
+  .step-label-row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    margin-bottom: 1.5rem;
+  }
+  .step-label-item {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-align: center;
+    flex: 1;
+  }
+  .step-label-item.active { color: var(--navy); font-weight: 500; }
+ 
+  /* Cards */
+  .card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+  }
+  .card-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+ 
+  /* Form */
+  .field { margin-bottom: 1rem; }
+  .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  select {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--white);
+    color: var(--text-primary);
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%234a5d7a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    cursor: pointer;
+  }
+  select:focus { outline: none; border-color: var(--navy-light); }
+ 
+  /* Nominee grid */
+  .nominee-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .nominee-btn {
+    padding: 9px 12px;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--white);
+    color: var(--text-primary);
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s;
+    line-height: 1.3;
+  }
+  .nominee-btn:hover { background: var(--surface); border-color: rgba(15,37,80,0.2); }
+  .nominee-btn.selected {
+    background: var(--navy);
+    color: var(--white);
+    border-color: var(--navy);
+  }
+  .nominee-btn.selected::before { content: '✓  '; font-size: 11px; }
+ 
+  /* Buttons */
+  .btn-row { display: flex; gap: 8px; margin-top: 1.5rem; }
+  .btn-primary {
+    flex: 1;
+    padding: 11px;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn-primary:hover { background: var(--navy-light); }
+  .btn-secondary {
+    padding: 11px 16px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+  .btn-secondary:hover { background: var(--surface); }
+  .btn-danger {
+    padding: 7px 12px;
+    font-size: 12px;
+    font-family: 'DM Sans', sans-serif;
+    background: #fff0f0;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+ 
+  /* Error */
+  .error-msg {
+    font-size: 12px;
+    color: #b91c1c;
+    margin-top: 5px;
+    display: none;
+  }
+  .error-msg.show { display: block; }
+ 
+  /* Summary */
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    gap: 12px;
+  }
+  .summary-row:last-child { border-bottom: none; }
+  .summary-label { color: var(--text-muted); min-width: 90px; flex-shrink: 0; }
+  .summary-value { color: var(--text-primary); font-weight: 500; text-align: right; }
+ 
+  /* Success */
+  .success-screen {
+    text-align: center;
+    padding: 2.5rem 1rem;
+  }
+  .success-icon {
+    width: 56px;
+    height: 56px;
+    background: var(--navy);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 22px;
+    color: var(--gold);
+  }
+  .success-title { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--navy); margin-bottom: 8px; }
+  .success-sub { font-size: 13px; color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.6; }
+ 
+  /* Records */
+  .record-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.25rem;
+    margin-bottom: 10px;
+  }
+  .record-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .record-nominator { font-size: 14px; font-weight: 600; color: var(--navy); }
+  .record-time { font-size: 11px; color: var(--text-muted); }
+  .record-second { font-size: 12px; color: var(--text-secondary); margin-bottom: 8px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+  .pill {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: 20px;
+  }
+  .pill-pres { background: #e6edf8; color: #0f2550; }
+  .pill-vp { background: #fdf3e0; color: #7a4f0d; }
+  .pill-label { font-size: 10px; opacity: 0.7; margin-right: 2px; }
+ 
+  /* Tally */
+  .tally-section { margin-bottom: 1.5rem; }
+  .tally-header { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 10px; }
+  .tally-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .tally-row:last-child { border-bottom: none; }
+  .tally-name { min-width: 150px; color: var(--text-primary); }
+  .tally-bar-wrap {
+    flex: 1;
+    height: 5px;
+    background: var(--surface);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .tally-bar { height: 100%; border-radius: 3px; transition: width 0.4s ease; }
+  .tally-bar-pres { background: var(--navy); }
+  .tally-bar-vp { background: var(--gold); }
+  .tally-count { font-weight: 600; min-width: 20px; text-align: right; color: var(--navy); }
+ 
+  .empty-state {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+ 
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+  }
+  .meta-count { font-size: 12px; color: var(--text-muted); }
+ 
+  .step-screen { display: none; }
+  .step-screen.active { display: block; }
+ 
+  @media (max-width: 420px) {
+    .nominee-grid { grid-template-columns: 1fr; }
+    .step-label-row { display: none; }
+  }
+</style>
+</head>
+<body>
+ 
+<header class="site-header">
+  <div class="header-brand">
+    <div class="header-logo">α</div>
+    <div>
+      <div class="header-title">EU ALPFA</div>
+      <div class="header-sub">Elmhurst University Chapter</div>
+    </div>
+  </div>
+  <div class="header-badge">2026–27 Nominations</div>
+</header>
+ 
+<main class="main">
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('ballot')">Submit</button>
+    <button class="tab" onclick="showTab('records')">Records</button>
+    <button class="tab" onclick="showTab('tally')">Tally</button>
+  </div>
+ 
+  <!-- BALLOT TAB -->
+  <div id="tab-ballot" class="tab-panel active">
+ 
+    <!-- Step indicator -->
+    <div class="step-indicator">
+      <div class="step-dot active" id="dot1">1</div>
+      <div class="step-line" id="line1"></div>
+      <div class="step-dot" id="dot2">2</div>
+      <div class="step-line" id="line2"></div>
+      <div class="step-dot" id="dot3">3</div>
+    </div>
+    <div class="step-label-row">
+      <div class="step-label-item active" id="lbl1">Nominator</div>
+      <div class="step-label-item" id="lbl2">Nominees</div>
+      <div class="step-label-item" id="lbl3">Second</div>
+    </div>
+ 
+    <!-- Step 1 -->
+    <div id="screen1" class="step-screen active">
+      <div class="card">
+        <div class="card-title">Who are you?</div>
+        <div class="field">
+          <label>Your name — senior eboard only</label>
+          <select id="nominator">
+            <option value="">— Select your name —</option>
+            <option>Viviana Fuentes</option>
+            <option>Marta Guillén</option>
+            <option>Gema Morales</option>
+            <option>Joselyn Hernandez</option>
+            <option>Chris Guzaro</option>
+            <option>Kimberly Zorrilla</option>
+            <option>Jonathan Pedroza</option>
+            <option>Mia Reyes</option>
+            <option>Ashley Farinango</option>
+          </select>
+          <div class="error-msg" id="err-nominator">Please select your name to continue.</div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="goStep(2)">Continue →</button>
+      </div>
+    </div>
+ 
+    <!-- Step 2 -->
+    <div id="screen2" class="step-screen">
+      <div class="card">
+        <div class="card-title">President nominees</div>
+        <div style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">Select one or more</div>
+        <div class="nominee-grid" id="grid-pres"></div>
+        <div class="error-msg" id="err-pres">Please nominate at least one person for President.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Vice President nominees</div>
+        <div style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">Select one or more</div>
+        <div class="nominee-grid" id="grid-vp"></div>
+        <div class="error-msg" id="err-vp">Please nominate at least one person for Vice President.</div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-secondary" onclick="goStep(1)">← Back</button>
+        <button class="btn-primary" onclick="goStep(3)">Continue →</button>
+      </div>
+    </div>
+ 
+    <!-- Step 3 -->
+    <div id="screen3" class="step-screen">
+      <div class="card">
+        <div class="card-title">Review & second</div>
+        <div id="review-summary"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Seconder</div>
+        <div class="field">
+          <label>Who seconds this nomination?</label>
+          <select id="seconder">
+            <option value="">— Select seconder —</option>
+            <option>Viviana Fuentes</option>
+            <option>Marta Guillén</option>
+            <option>Gema Morales</option>
+            <option>Joselyn Hernandez</option>
+            <option>Chris Guzaro</option>
+            <option>Kimberly Zorrilla</option>
+            <option>Jonathan Pedroza</option>
+            <option>Mia Reyes</option>
+            <option>Ashley Farinango</option>
+          </select>
+          <div class="error-msg" id="err-seconder">Select a seconder — must be different from nominator.</div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-secondary" onclick="goStep(2)">← Back</button>
+        <button class="btn-primary" onclick="submitNomination()">Submit nomination</button>
+      </div>
+    </div>
+ 
+    <!-- Step 4 success -->
+    <div id="screen4" class="step-screen">
+      <div class="card">
+        <div class="success-screen">
+          <div class="success-icon">✓</div>
+          <div class="success-title">Nomination recorded</div>
+          <div class="success-sub" id="success-msg"></div>
+          <button class="btn-primary" style="max-width:200px;margin:0 auto;display:block;" onclick="resetForm()">Submit another</button>
+        </div>
+      </div>
+    </div>
+ 
+  </div>
+ 
+  <!-- RECORDS TAB -->
+  <div id="tab-records" class="tab-panel">
+    <div class="meta-row">
+      <span style="font-size:15px;font-weight:500;color:var(--navy);">All nominations</span>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span class="meta-count" id="records-count">0 submitted</span>
+        <button class="btn-danger" onclick="clearAll()">Clear all</button>
+      </div>
+    </div>
+    <div id="records-list"></div>
+  </div>
+ 
+  <!-- TALLY TAB -->
+  <div id="tab-tally" class="tab-panel">
+    <div class="tally-section">
+      <div class="tally-header">President</div>
+      <div id="tally-pres"></div>
+    </div>
+    <div class="tally-section">
+      <div class="tally-header">Vice President</div>
+      <div id="tally-vp"></div>
+    </div>
+  </div>
+ 
+</main>
+ 
+<script>
+const NOMINEES = [
+  "Andrea Naranjo","Mia Reyes","Khamiya Langston","Dustin (DJ) Mullenhoff",
+  "Ximena Barajas","Shreya Chib","Nelly Zavala","Alejandra Gonzalez",
+  "Bryan Ramirez","Emilia Diaz","Martin Gostev","Emily Guzman"
+];
+const STORAGE_KEY = 'alpfa_eu_nominations_2026';
+ 
+let selectedPres = new Set();
+let selectedVP = new Set();
+let currentStep = 1;
+ 
+function loadNominations() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+  catch { return []; }
+}
+function saveNominations(data) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+ 
+function buildGrids() {
+  ['pres','vp'].forEach(pos => {
+    const grid = document.getElementById('grid-' + pos);
+    grid.innerHTML = '';
+    NOMINEES.forEach(n => {
+      const btn = document.createElement('button');
+      btn.className = 'nominee-btn';
+      btn.textContent = n;
+      btn.dataset.name = n;
+      btn.dataset.pos = pos;
+      btn.onclick = () => toggleNominee(pos, n, btn);
+      grid.appendChild(btn);
+    });
+  });
+}
+ 
+function toggleNominee(pos, name, btn) {
+  const set = pos === 'pres' ? selectedPres : selectedVP;
+  if (set.has(name)) { set.delete(name); btn.classList.remove('selected'); }
+  else { set.add(name); btn.classList.add('selected'); }
+}
+ 
+function updateStepUI(step) {
+  [1,2,3].forEach(i => {
+    const dot = document.getElementById('dot' + i);
+    const lbl = document.getElementById('lbl' + i);
+    dot.classList.remove('active','done');
+    lbl && lbl.classList.remove('active');
+    if (i < step) { dot.classList.add('done'); dot.textContent = '✓'; }
+    else if (i === step) { dot.classList.add('active'); dot.textContent = i; lbl && lbl.classList.add('active'); }
+    else { dot.textContent = i; }
+    if (i < 3) {
+      const line = document.getElementById('line' + i);
+      if (i < step) line.classList.add('done'); else line.classList.remove('done');
+    }
+  });
+}
+ 
+function goStep(n) {
+  if (n === 2) {
+    const nom = document.getElementById('nominator').value;
+    if (!nom) { document.getElementById('err-nominator').classList.add('show'); return; }
+    document.getElementById('err-nominator').classList.remove('show');
+  }
+  if (n === 3) {
+    let ok = true;
+    if (selectedPres.size === 0) { document.getElementById('err-pres').classList.add('show'); ok = false; }
+    else document.getElementById('err-pres').classList.remove('show');
+    if (selectedVP.size === 0) { document.getElementById('err-vp').classList.add('show'); ok = false; }
+    else document.getElementById('err-vp').classList.remove('show');
+    if (!ok) return;
+    renderReview();
+  }
+  document.querySelectorAll('.step-screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen' + n).classList.add('active');
+  currentStep = n;
+  if (n <= 3) updateStepUI(n);
+  window.scrollTo(0, 0);
+}
+ 
+function renderReview() {
+  const nom = document.getElementById('nominator').value;
+  const pList = [...selectedPres].join(', ');
+  const vList = [...selectedVP].join(', ');
+  document.getElementById('review-summary').innerHTML = `
+    <div class="summary-row"><span class="summary-label">Nominator</span><span class="summary-value">${nom}</span></div>
+    <div class="summary-row"><span class="summary-label">President</span><span class="summary-value">${pList}</span></div>
+    <div class="summary-row"><span class="summary-label">Vice President</span><span class="summary-value">${vList}</span></div>
+  `;
+}
+ 
+function submitNomination() {
+  const nom = document.getElementById('nominator').value;
+  const sec = document.getElementById('seconder').value;
+  const errEl = document.getElementById('err-seconder');
+  if (!sec) { errEl.textContent = 'Select a seconder to continue.'; errEl.classList.add('show'); return; }
+  if (sec === nom) { errEl.textContent = 'Seconder must be different from the nominator.'; errEl.classList.add('show'); return; }
+  errEl.classList.remove('show');
+ 
+  const record = {
+    id: Date.now(),
+    nominator: nom,
+    seconder: sec,
+    president: [...selectedPres],
+    vp: [...selectedVP],
+    time: new Date().toLocaleString('en-US', { month:'short', day:'numeric', hour:'2-digit', minute:'2-digit' })
+  };
+ 
+  const all = loadNominations();
+  all.push(record);
+  saveNominations(all);
+ 
+  const pNames = record.president.join(', ');
+  const vNames = record.vp.join(', ');
+  document.getElementById('success-msg').textContent =
+    `${nom} nominated ${pNames} for President and ${vNames} for VP — seconded by ${sec}.`;
+ 
+  document.querySelectorAll('.step-screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen4').classList.add('active');
+  [1,2,3].forEach(i => {
+    document.getElementById('dot' + i).classList.remove('active');
+    document.getElementById('dot' + i).classList.add('done');
+    document.getElementById('dot' + i).textContent = '✓';
+    if (i < 3) document.getElementById('line' + i).classList.add('done');
+  });
+}
+ 
+function resetForm() {
+  selectedPres.clear(); selectedVP.clear();
+  document.getElementById('nominator').value = '';
+  document.getElementById('seconder').value = '';
+  buildGrids();
+  goStep(1);
+}
+ 
+function clearAll() {
+  if (!confirm('Clear all nomination records? This cannot be undone.')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  renderRecords();
+  renderTally();
+}
+ 
+function renderRecords() {
+  const all = loadNominations();
+  const list = document.getElementById('records-list');
+  document.getElementById('records-count').textContent = all.length + ' submitted';
+  if (all.length === 0) {
+    list.innerHTML = '<div class="empty-state">No nominations submitted yet.</div>';
+    return;
+  }
+  list.innerHTML = all.slice().reverse().map(r => `
+    <div class="record-card">
+      <div class="record-top">
+        <span class="record-nominator">${r.nominator}</span>
+        <span class="record-time">${r.time}</span>
+      </div>
+      <div class="record-second">Seconded by ${r.seconder}</div>
+      <div class="pills">
+        ${r.president.map(n => `<span class="pill pill-pres"><span class="pill-label">PRES</span>${n}</span>`).join('')}
+        ${r.vp.map(n => `<span class="pill pill-vp"><span class="pill-label">VP</span>${n}</span>`).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+ 
+function renderTally() {
+  const all = loadNominations();
+  const countPos = (pos) => {
+    const counts = {};
+    NOMINEES.forEach(n => counts[n] = 0);
+    all.forEach(r => {
+      const list = pos === 'president' ? r.president : r.vp;
+      (list || []).forEach(n => { if (counts[n] !== undefined) counts[n]++; });
+    });
+    return counts;
+  };
+ 
+  const renderSection = (elId, counts, barClass) => {
+    const el = document.getElementById(elId);
+    const sorted = Object.entries(counts).filter(([,v]) => v > 0).sort((a,b) => b[1]-a[1]);
+    const max = sorted.length ? sorted[0][1] : 1;
+    if (sorted.length === 0) {
+      el.innerHTML = '<div style="font-size:13px;color:var(--text-muted);padding:8px 0;">No nominations recorded yet.</div>';
+      return;
+    }
+    el.innerHTML = sorted.map(([name, count]) => `
+      <div class="tally-row">
+        <span class="tally-name">${name}</span>
+        <div class="tally-bar-wrap"><div class="tally-bar ${barClass}" style="width:${Math.round(count/max*100)}%"></div></div>
+        <span class="tally-count">${count}</span>
+      </div>
+    `).join('');
+  };
+ 
+  renderSection('tally-pres', countPos('president'), 'tally-bar-pres');
+  renderSection('tally-vp', countPos('vp'), 'tally-bar-vp');
+}
+ 
+function showTab(tab) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  event.target.classList.add('active');
+  if (tab === 'records') renderRecords();
+  if (tab === 'tally') renderTally();
+}
+ 
+buildGrids();
+</script>
+</body>
+</html>
+ 
